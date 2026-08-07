@@ -1,0 +1,2 @@
+# This file keeps the instance/ directory in git.
+# The SQLite database file will be created here at runtime.

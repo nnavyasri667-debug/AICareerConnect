@@ -1,0 +1,53 @@
+AI Career Connect — Folder Structure Explanation
+===================================================
+
+This document explains why each folder in this project exists, written in a clear, beginner-friendly way.
+
+1. app/
+   -> The core application folder. Almost all of your Python backend code, HTML pages, and CSS styles live inside this folder.
+
+2. app/models/
+   -> Database Tables (SQLAlchemy). Contains files like `user.py`, `career.py`, and `conversation.py`. We use Python classes here to represent columns and rows of our SQLite tables.
+
+3. app/routes/
+   -> URL Path Definitions (Endpoints). Decides what happens when you visit different web addresses in your browser. E.g.:
+      - `/auth/login` and `/auth/register` (in `auth.py`)
+      - `/` (home dashboard in `dashboard.py`)
+      - `/chat/` (in `ai_chat.py`)
+      - `/speech/api/stt` and `/speech/api/tts` (in `speech.py`)
+
+4. app/services/
+   -> External APIs and Calculations. Keeps business logic outside of routing files:
+      - `mistral_service.py`: Connects and chats with the Mistral AI API.
+      - `speech_service.py`: Performs Speech-to-Text and Text-to-Speech processes.
+      - `career_service.py` & `dashboard_service.py`: Handle calculations and analytics.
+
+5. app/templates/
+   -> HTML files. Contains the structure of our webpages. We use Jinja2 templating to put variables (like the logged-in username) directly into the HTML code dynamically.
+
+6. app/static/
+   -> CSS, JS, and Images. Holds files served directly to the user's browser:
+      - `css/style.css`: The look, layout, colors, and animations.
+      - `js/dashboard.js`, `chat.js`, `speech.js`: Renders dynamic charts and handles audio recording and sending text to backend.
+
+7. app/utils/
+   -> Helper utilities. General functions like checking if user is logged in, formatting times, or sanitizing text inputs.
+
+8. instance/
+   -> Local runtime files. Contains your SQLite database file (`aicareerconnect.db`). This folder is ignored in Git so you don't share passwords.
+
+9. migrations/
+   -> Database Version Control (Alembic). Keeps track of alterations to your database tables over time.
+
+10. tests/
+    -> Automated checks. Simple unit tests to verify login, chat endpoints, speech validation, and dashboard logic function correctly.
+
+---------------------------------------------------
+Key Features Implemented:
+1. User registration/login (Flask-Login + Werkzeug Hashing)
+2. AI chat assistant (Mistral API integration)
+3. Speech to text (Web Speech API + server-side transcription fallback)
+4. Text to speech (Web Speech Synthesis + server-side gTTS fallback)
+5. Resume Analyzer & Career recommendation logic (CareerService)
+6. Dynamic Dashboard with Chart.js visualization
+7. Automated test suite for Pytest

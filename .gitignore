@@ -1,0 +1,45 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+
+# Instance folder (SQLite DB)
+instance/*.db
+instance/*.sqlite
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Flask-Migrate
+migrations/versions/*.pyc
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Test / Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Audio temp files
+*.wav
+*.mp3
+*.ogg
+!app/static/audio/*

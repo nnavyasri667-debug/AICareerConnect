@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Career Connect — AI-powered career guidance platform with personalized recommendations, skill analysis, and intelligent chat.">
+    <title>{% block title %}AI Career Connect{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js (for dashboard) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- ═══ Navigation ═══ -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('dashboard.index') }}" class="nav-brand" id="nav-brand">
+                <span class="brand-icon">🚀</span>
+                <span class="brand-text">AI Career Connect</span>
+            </a>
+
+            {% if current_user.is_authenticated %}
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard.index') }}" class="nav-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}" id="nav-dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="{{ url_for('ai_chat.index') }}" class="nav-link {% if request.endpoint == 'ai_chat.index' %}active{% endif %}" id="nav-chat">
+                    <span class="nav-icon">💬</span> AI Chat
+                </a>
+            </div>
+
+            <div class="nav-user">
+                <span class="user-greeting">Hi, {{ current_user.username }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-ghost btn-sm" id="nav-logout">Logout</a>
+            </div>
+            {% else %}
+            <div class="nav-links">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-sm" id="nav-login">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm" id="nav-register">Get Started</a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- ═══ Flash Messages ═══ -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container" id="flash-container">
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}" id="flash-{{ loop.index }}">
+            <span class="flash-text">{{ message }}</span>
+            <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- ═══ Main Content ═══ -->
+    <main class="main-content" id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer" id="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 AI Career Connect. Powered by Mistral AI.</p>
+        </div>
+    </footer>
+
+    <!-- App Scripts -->
+    {% block extra_scripts %}{% endblock %}
+
+    <script>
+        // Auto-dismiss flash messages after 5 seconds
+        document.querySelectorAll('.flash').forEach(flash => {
+            setTimeout(() => {
+                flash.style.animation = 'slideUp 0.3s ease forwards';
+                setTimeout(() => flash.remove(), 300);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

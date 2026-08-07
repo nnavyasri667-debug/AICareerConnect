@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}AI Chat — AI Career Connect{% endblock %}
+
+{% block content %}
+<div class="chat-container" id="chat-page">
+
+    <!-- ═══ Chat Header ═══ -->
+    <div class="chat-header glass-card">
+        <div class="chat-header-info">
+            <h1 class="chat-title">🤖 AI Career Counselor</h1>
+            <p class="chat-subtitle">Powered by Mistral AI</p>
+        </div>
+        <div class="chat-actions">
+            <button class="btn btn-ghost btn-sm" id="new-session-btn" title="Start new conversation">
+                🔄 New Chat
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══ Message Area ═══ -->
+    <div class="chat-messages" id="chat-messages">
+        {% if history %}
+            {% for msg in history %}
+            <div class="message message-{{ msg.role }}" id="msg-{{ msg.id }}">
+                <div class="message-avatar">
+                    {% if msg.role == 'user' %}👤{% else %}🤖{% endif %}
+                </div>
+                <div class="message-content">
+                    <div class="message-text">{{ msg.content }}</div>
+                    <div class="message-meta">
+                        {{ msg.created_at.strftime('%I:%M %p') }}
+                        {% if msg.input_method == 'speech' %}
+                        <span class="badge badge-speech">🎤 Voice</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="chat-welcome" id="chat-welcome">
+                <div class="welcome-icon">🚀</div>
+                <h2>Welcome to AI Career Connect!</h2>
+                <p>I'm your AI career counselor. Ask me about:</p>
+                <div class="suggestion-chips" id="suggestion-chips">
+                    <button class="chip" data-message="What career paths are best for a computer science graduate?">
+                        💻 CS Career Paths
+                    </button>
+                    <button class="chip" data-message="How can I transition from marketing to data science?">
+                        📊 Career Transition
+                    </button>
+                    <button class="chip" data-message="What skills should I learn for AI and machine learning?">
+                        🧠 AI/ML Skills
+                    </button>
+                    <button class="chip" data-message="Help me prepare for a software engineering interview">
+                        🎯 Interview Prep
+                    </button>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- ═══ Input Area ═══ -->
+    <div class="chat-input-area glass-card" id="chat-input-area">
+        <div class="input-row">
+            <button class="btn btn-icon" id="mic-btn" title="Voice input (Speech-to-Text)">
+                🎤
+            </button>
+            <textarea
+                id="message-input"
+                class="chat-input"
+                placeholder="Type your message or click 🎤 to speak..."
+                rows="1"
+                autofocus
+            ></textarea>
+            <button class="btn btn-primary btn-icon" id="send-btn" title="Send message">
+                ➤
+            </button>
+        </div>
+        <div class="input-status" id="input-status">
+            <!-- Status messages: "Recording...", "AI is thinking...", etc. -->
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/speech.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

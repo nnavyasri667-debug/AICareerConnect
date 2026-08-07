@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AI Career Connect{% endblock %}
+
+{% block content %}
+<div class="dashboard-container" id="dashboard-page">
+
+    <!-- ═══ Header ═══ -->
+    <div class="dashboard-header">
+        <h1 class="page-title">Your Dashboard</h1>
+        <p class="page-subtitle">Track your career journey at a glance</p>
+    </div>
+
+    <!-- ═══ Stats Cards ═══ -->
+    <div class="stats-grid" id="stats-grid">
+        <div class="stat-card glass-card" id="stat-conversations">
+            <div class="stat-icon">💬</div>
+            <div class="stat-info">
+                <span class="stat-value" data-stat="total_conversations">{{ stats.total_conversations }}</span>
+                <span class="stat-label">Conversations</span>
+            </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-sessions">
+            <div class="stat-icon">🔄</div>
+            <div class="stat-info">
+                <span class="stat-value" data-stat="total_sessions">{{ stats.total_sessions }}</span>
+                <span class="stat-label">Chat Sessions</span>
+            </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-profiles">
+            <div class="stat-icon">👤</div>
+            <div class="stat-info">
+                <span class="stat-value" data-stat="career_profiles">{{ stats.career_profiles }}</span>
+                <span class="stat-label">Career Profiles</span>
+            </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-skills">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-info">
+                <span class="stat-value" data-stat="total_skills">{{ stats.total_skills }}</span>
+                <span class="stat-label">Skills Tracked</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Charts Row ═══ -->
+    <div class="charts-grid">
+        <!-- Activity Chart -->
+        <div class="chart-card glass-card" id="activity-chart-card">
+            <h2 class="chart-title">Activity Timeline</h2>
+            <div class="chart-wrapper">
+                <canvas id="activityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Skills Chart -->
+        <div class="chart-card glass-card" id="skills-chart-card">
+            <h2 class="chart-title">Skill Distribution</h2>
+            <div class="chart-wrapper">
+                <canvas id="skillsChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Career Insights ═══ -->
+    <div class="insights-section" id="career-insights">
+        <h2 class="section-title">Career Insights</h2>
+        <div class="insights-grid" id="insights-grid">
+            <!-- Populated dynamically via JS -->
+            <div class="insight-placeholder glass-card">
+                <p>Start a chat with our AI counselor to get personalized career insights!</p>
+                <a href="{{ url_for('ai_chat.index') }}" class="btn btn-primary" id="start-chat-btn">
+                    Start AI Chat →
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
