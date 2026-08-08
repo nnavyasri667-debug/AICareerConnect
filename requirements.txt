@@ -1,6 +1,7 @@
 # Core
 Flask==3.1.1
 python-dotenv==1.1.0
+gunicorn==23.0.0
 
 # Database
 Flask-SQLAlchemy==3.1.1
@@ -16,7 +17,6 @@ httpx==0.28.1
 
 # Speech-to-Text
 SpeechRecognition==3.14.1
-PyAudio==0.2.14
 
 # Text-to-Speech
 gTTS==2.5.4

@@ -15,10 +15,13 @@ class BaseConfig:
 
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-fallback-secret-key")
 
-    # SQLite database — stored in the instance/ folder
-    SQLALCHEMY_DATABASE_URI = os.getenv(
-        "DATABASE_URL",
-        "sqlite:///" + os.path.join(os.path.dirname(basedir), "instance", "aicareerconnect.db"),
+    # Database URL configuration (converts postgres:// to postgresql:// for SQLAlchemy)
+    _db_url = os.getenv("DATABASE_URL")
+    if _db_url and _db_url.startswith("postgres://"):
+        _db_url = _db_url.replace("postgres://", "postgresql://", 1)
+
+    SQLALCHEMY_DATABASE_URI = _db_url or (
+        "sqlite:///" + os.path.join(os.path.dirname(basedir), "instance", "aicareerconnect.db")
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
